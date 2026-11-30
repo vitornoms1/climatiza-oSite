@@ -1,0 +1,129 @@
+/* Efeitos e seções animadas */
+.fx-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 200; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #075bb8, #55bde8, #c8f1ff); }
+.fx-particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.fx-ripple { position: fixed; width: 18px; height: 18px; margin: -9px; border-radius: 50%; border: 2px solid #55bde8; z-index: 201; pointer-events: none; animation: fx-ripple .7s ease-out forwards; }
+@keyframes fx-ripple { to { transform: scale(9); opacity: 0; } }
+
+/* Holofote que segue o mouse */
+.service-card__media, .project-shot__media, [data-spot] { position: relative; }
+.service-card__media::after, .project-shot__media::after, [data-spot]::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(120 210 255 / 38%), transparent 65%); }
+.service-card:hover .service-card__media::after, .project-shot__media:hover::after, [data-spot]:hover::after { opacity: 1; }
+
+/* Brilho que passa pelos botões */
+.brand-button, .fx-button { position: relative; overflow: hidden; isolation: isolate; }
+.brand-button::before, .fx-button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 45%) 50%, transparent 65%); transform: translateX(-100%); animation: fx-sheen 3.6s ease-in-out infinite; }
+@keyframes fx-sheen { 45%, 100% { transform: translateX(100%); } }
+
+.fx-ribbon { overflow: hidden; padding: 20px 0; background: linear-gradient(90deg, #06245c, #075bb8, #06245c); color: #fff; }
+.fx-ribbon__item { display: inline-flex; align-items: center; gap: 38px; font: 400 1.15rem 'Sora', sans-serif; white-space: nowrap; }
+.fx-ribbon__item b { color: #8bd8ff; }
+
+.fx-marquee { display: flex; overflow: hidden; gap: 38px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.fx-marquee ul { display: flex; flex: none; gap: 38px; min-width: 100%; justify-content: space-around; margin: 0; padding: 0; list-style: none; animation: fx-marquee 34s linear infinite; }
+.fx-marquee--reverse ul { animation-direction: reverse; }
+.fx-marquee:hover ul { animation-play-state: paused; }
+@keyframes fx-marquee { to { transform: translateX(calc(-100% - 38px)); } }
+
+.fx-section { position: relative; padding: clamp(64px, 8vw, 120px) max(20px, calc((100% - 1180px) / 2)); color: #152a3a; }
+.fx-section header { margin-bottom: 44px; }
+.fx-section h2 { font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1.15; letter-spacing: -.035em; max-width: 18em; }
+.fx-label { color: #075bb8; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
+.fx-shimmer { background: linear-gradient(100deg, #075bb8 35%, #7fd6fb 50%, #075bb8 65%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: fx-shimmer 4s linear infinite; }
+@keyframes fx-shimmer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+
+.fx-stats { padding-block: 56px; text-align: center; background: #f5fafd; }
+.fx-stats dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0 0 12px; }
+.fx-stats dl > div { display: flex; flex-direction: column-reverse; padding: 30px 12px; border-radius: 22px; background: #fff; box-shadow: 0 12px 34px rgb(7 91 184 / 9%); transition: transform .3s; }
+.fx-stats dl > div:hover { transform: translateY(-8px); }
+.fx-stats dd { margin: 0; font: 400 clamp(2rem, 4vw, 3rem) 'Sora', sans-serif; color: #075bb8; font-variant-numeric: tabular-nums; }
+.fx-stats dt, .fx-stats small { color: #49687b; }
+
+.fx-process { background: #fff; }
+.fx-process ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.fx-process li { padding: 28px 22px; border-radius: 22px; border: 1px solid #d4ecf7; background: #f5fafd; }
+.fx-process__number { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 42px; border-radius: 50%; background: #075bb8; color: #fff; animation: fx-pulse 2.8s infinite; }
+.fx-process li:nth-child(2) .fx-process__number { animation-delay: .7s; }
+.fx-process li:nth-child(3) .fx-process__number { animation-delay: 1.4s; }
+.fx-process li:nth-child(4) .fx-process__number { animation-delay: 2.1s; }
+@keyframes fx-pulse { 0% { box-shadow: 0 0 0 0 rgb(85 189 232 / 65%); } 55%, 100% { box-shadow: 0 0 0 16px rgb(85 189 232 / 0%); } }
+.fx-process h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.fx-process p { color: #49687b; line-height: 1.6; }
+
+/* Feixe de luz na borda */
+@property --fx-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.fx-beam { position: relative; }
+.fx-beam::before { content: ''; position: absolute; inset: -2px; padding: 2px; border-radius: inherit; pointer-events: none; background: conic-gradient(from var(--fx-angle), transparent 70%, #55bde8, #075bb8, transparent); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: fx-spin 5s linear infinite; }
+@keyframes fx-spin { to { --fx-angle: 360deg; } }
+
+.fx-calc { background: #eaf7fd; }
+.fx-calc__card { display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: center; padding: clamp(22px, 4vw, 48px); border-radius: 30px; background: #fff; box-shadow: 0 24px 60px rgb(7 91 184 / 12%); }
+.fx-calc__fields { display: grid; gap: 26px; }
+.fx-calc__fields label > span { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.fx-calc input[type='range'] { width: 100%; accent-color: #075bb8; cursor: pointer; }
+.fx-switch { display: flex; align-items: center; gap: 12px; justify-self: start; cursor: pointer; }
+.fx-switch i { width: 48px; height: 28px; border-radius: 99px; background: #c6dbe6 radial-gradient(circle, #fff 60%, transparent 64%) left center / 28px 28px no-repeat; transition: .3s; }
+.fx-switch[aria-checked='true'] i { background-color: #f29b38; background-position: right center; }
+.fx-calc__result { position: relative; display: grid; place-items: center; width: min(280px, 100%); aspect-ratio: 1; justify-self: center; }
+.fx-calc__result svg { position: absolute; inset: 0; transform: rotate(-90deg); fill: none; stroke: #ddf4fc; stroke-width: 12; }
+.fx-calc__arc { stroke: #075bb8; stroke-linecap: round; stroke-dasharray: 1; transition: stroke-dashoffset .6s cubic-bezier(.2, .8, .2, 1); }
+.fx-calc__result p { display: grid; text-align: center; color: #49687b; }
+.fx-calc__result strong { font: 400 2.8rem 'Sora', sans-serif; color: #075bb8; animation: fx-rise .45s ease-out; }
+.fx-calc__note { grid-column: 1 / -1; color: #49687b; font-size: .85rem; }
+@keyframes fx-rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+
+.fx-testimonials { padding-inline: 0; background: #fff; overflow: hidden; }
+.fx-testimonials header { padding-inline: max(20px, calc((100% - 1180px) / 2)); }
+.fx-testimonials header > p:last-child { margin-top: 12px; color: #49687b; }
+.fx-testimonials .fx-marquee { gap: 18px; padding-block: 9px; }
+.fx-testimonials .fx-marquee ul { gap: 18px; animation-duration: 48s; }
+.fx-testimonials .fx-marquee li { display: flex; }
+.fx-quote { width: min(340px, 78vw); margin: 0; padding: 26px; border-radius: 22px; border: 1px solid #d4ecf7; background: #f5fafd; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.fx-quote figcaption { display: grid; color: #075bb8; }
+.fx-quote small { color: #49687b; }
+
+.fx-quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; background: #04102c; color: #fff; overflow: hidden; }
+.fx-aurora { position: absolute; inset: -40%; background: radial-gradient(35% 35% at 30% 35%, #0a6fd6aa, transparent 70%), radial-gradient(30% 30% at 70% 60%, #35c4e888, transparent 70%), radial-gradient(28% 28% at 55% 25%, #4b4fd888, transparent 70%); filter: blur(30px); animation: fx-aurora 16s ease-in-out infinite alternate; }
+@keyframes fx-aurora { to { transform: translate(9%, 7%) rotate(18deg) scale(1.12); } }
+.fx-quote-form header, .fx-quote-form form { z-index: 1; }
+.fx-quote-form header { position: relative; margin: 0; }
+.fx-quote-form .fx-label { color: #8bd8ff; }
+.fx-quote-form header > p:last-child { margin-top: 18px; color: #c5ddf3; }
+.fx-rotate { display: block; color: #8bd8ff; animation: fx-rise .55s ease-out; }
+.fx-quote-form form { display: grid; gap: 16px; padding: 30px; border-radius: 26px; background: rgb(255 255 255 / 96%); color: #152a3a; }
+.fx-quote-form label { display: grid; gap: 6px; font-size: .9rem; }
+.fx-quote-form :is(input, select, textarea) { width: 100%; padding: 12px 14px; border: 1px solid #bcd9e8; border-radius: 12px; background: #fff; font: inherit; font-size: 1rem; }
+.fx-button { padding: 15px 22px; border-radius: 99px; background: #075bb8; color: #fff; cursor: pointer; }
+.fx-quote-form [role='status'] { font-size: .85rem; color: #075bb8; }
+
+@media (max-width: 900px) {
+    .fx-stats dl, .fx-process ol { grid-template-columns: repeat(2, 1fr); }
+    .fx-calc__card, .fx-quote-form { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+    .fx-process ol { grid-template-columns: 1fr; }
+    .fx-process__number { margin-bottom: 20px; }
+}
+.fx-paused, .fx-paused *, .fx-paused *::before, .fx-paused *::after { animation-play-state: paused !important; }
+
+/* Celular: sem efeitos que redesenham a tela o tempo todo */
+@media (max-width: 700px), (pointer: coarse) {
+    .fx-aurora { filter: none; animation: none; }
+    .fx-beam::before { animation: none; }
+    .brand-button::before, .fx-button::before { animation: none; }
+    .fx-shimmer { animation: none; color: #075bb8; }
+}
+
+/* Rodapé empilhado: botão centralizado junto com a marca */
+@media (min-width: 561px) and (max-width: 1024px) {
+    .footer-main__compact { flex-direction: column; align-items: center; gap: 2rem; }
+    .footer-main__compact .footer-contact { align-self: center; width: min(100%, 25rem); margin-top: 0; }
+}
+
+/* Celular: o topo já aparece visível e só desliza (substitui o fade do owner-hero.css) */
+@keyframes mobile-hero-enter { from { translate: 0 14px; } to { translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-marquee ul, .fx-shimmer, .fx-beam::before, .fx-aurora, .fx-process__number, .fx-rotate, .fx-calc__result strong, .brand-button::before, .fx-button::before { animation: none; }
+    .fx-marquee { overflow-x: auto; }
+    .fx-shimmer { color: #075bb8; }
+}

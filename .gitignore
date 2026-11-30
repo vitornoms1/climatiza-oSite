@@ -1,0 +1,25 @@
+# Dependências
+node_modules/
+
+# Build e cache
+.next/
+out/
+dist/
+.vinext/
+.wrangler/
+*.tsbuildinfo
+next-env.d.ts
+
+# Segredos e ambiente local
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Logs
+*.log
+
+# Ferramentas e sistema
+.claude/
+.DS_Store
+Thumbs.db
